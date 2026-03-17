@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐰一周年快乐🐰</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#ffe6f0;
+  font-family:"微软雅黑",sans-serif;
+  text-align:center;
+  color:#555;
+  overflow-x:hidden;
+  position:relative;
+}
+
+.heart-fall{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+.container{
+  max-width:450px;
+  margin:0 auto;
+  padding:30px 20px;
+  position:relative;
+  z-index:2;
+}
+
+/* 轮播外层 */
+.swiper-box{
+  width:100%;
+  border-radius:20px;
+  overflow:hidden;
+  margin:20px 0;
+  position:relative;
+}
+/* 轮播图片容器 */
+.swiper-wrapper{-+*/-*+/
+  display:flex;
+  width:100%;
+  transition:transform 0.8s ease;
+}
+/* 单张图片 */
+.swiper-slide{
+  width:100%;
+  flex-shrink:0;
+}
+.swiper-slide img{
+  width:100%;
+  display:block;
+  border-radius:20px;
+  border:4px solid #fff;
+  box-shadow:0 5px 15px rgba(255,105,180,0.2);
+}
+
+.title{
+  font-size:28px;
+  color:#ff70a6;
+  margin:20px 0;
+  text-shadow:2px 2px 0 #fff;
+}
+.sub{
+  font-size:16px;
+  color:#ff8cb5;
+  margin-bottom:25px;
+}
+.card{
+  background:#fff;
+  border-radius:20px;
+  padding:25px;
+  margin:25px 0;
+  text-align:left;
+  line-height:1.9;
+  font-size:16px;
+  color:#666;
+  box-shadow:0 5px 15px rgba(255,105,180,0.15);
+}
+.heart-text{
+  color:#ff5a9d;
+  font-weight:bold;
+  font-size:17px;
+}
+.footer{
+  font-size:17px;
+  color:#ff70a6;
+  margin-top:20px;
+  padding-bottom:30px;
+}
+.heart-beat{
+  color:#ff4488;
+  font-size:20px;
+  animation:beat 1s infinite alternate;
+}
+@keyframes beat{
+  0%{transform:scale(1)}
+  100%{transform:scale(1.15)}
+}
+</style>
+</head>
+
+<body>
+
+<canvas class="heart-fall" id="heartCanvas"></canvas>
+
+<div class="container">
+  <h1 class="title">💖 我们的一周年 💖</h1>
+  <p class="sub">甜甜的恋爱 · 满一周年啦</p >
+
+  <!-- 自动轮播相册 -->
+  <div class="swiper-box">
+    <div class="swiper-wrapper" id="swiperWrapper">
+      <div class="swiper-slide">< img src="https://picsum.photos/600/800?random=1" alt="1"></div>
+      <div class="swiper-slide">< img src="https://picsum.photos/600/800?random=2" alt="2"></div>
+      <div class="swiper-slide">< img src="https://picsum.photos/600/800?random=3" alt="3"></div>
+      <div class="swiper-slide">< img src="https://picsum.photos/600/800?random=4" alt="4"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p>亲爱的宝贝：</p ><br>
+    <p>不知不觉，我们已经在一起一年啦～</p >
+    <p>谢谢你一直宠着我、陪着我、照顾我。</p >
+    <p>和你在一起的每一天，都超级开心、超级幸福。</p ><br>
+    <p>未来的日子，</p >
+    <p>想和你一起吃好多好多饭，</p >
+    <p>去好多好多地方，</p >
+    <p>一直一直在一起。</p ><br>
+    <p class="heart-text">
+      <span class="heart-beat">❤️</span> 
+      一周年快乐，我超级超级爱你！
+    </p >
+  </div>
+
+  <div class="footer">
+    年年岁岁 · 岁岁年年 · 永远是你 💕
+  </div>
+</div>
+
+<audio id="bgm" loop autoplay preload="auto">
+  <source src="e.mp3" type="audio/mp3">
+
+<script>
+// 背景音乐
+const audio = document.getElementById('bgm');
+//document.addEventListener('touchstart', ()=>audio.play().catch(()=>{}), {once:true});
+setTimeout(()=>audio.play().catch(()=>{}), 600);
+
+// 满屏爱心飘落
+const canvas = document.getElementById('heartCanvas');
+const ctx = canvas.getContext('2d');
+let w = window.innerWidth;
+let h = window.innerHeight;
+canvas.width = w;
+canvas.height = h;
+
+class Heart{
+  constructor(){
+    this.x = Math.random()*w;
+    this.y = Math.random()*-h;
+    this.speed = Math.random()*1.8 + 1;
+    this.opacity = Math.random()*0.6 + 0.2;
+    this.size = Math.random()*20 + 10;
+  }
+  draw(){
+    ctx.fillStyle = `rgba(255,105,180,${this.opacity})`;
+    ctx.beginPath();
+    let s = this.size;
+    ctx.moveTo(this.x, this.y+s/4);
+    ctx.bezierCurveTo(this.x-s/2,this.y-s/4,this.x-s,this.y+s/4,this.x,this.y+s);
+    ctx.bezierCurveTo(this.x+s,this.y+s/4,this.x+s/2,this.y-s/4,this.x,this.y+s/4);
+    ctx.fill();
+  }
+  update(){
+    this.y += this.speed;
+    if(this.y > h) this.y = -this.size;
+    this.draw();
+  }
+}
+
+let hearts = Array.from({length:50}, ()=>new Heart());
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  hearts.forEach(h=>h.update());
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener('resize',()=>{
+  w=window.innerWidth; h=window.innerHeight;
+  canvas.width=w; canvas.height=h;
+});
+
+// 自动轮播
+const swiperWrapper = document.getElementById('swiperWrapper');
+const slides = document.querySelectorAll('.swiper-slide');
+let index = 0;
+function autoPlay(){
+  index++;
+  if(index >= slides.length) index=0;
+  swiperWrapper.style.transform = `translateX(-${index*100}%)`;
+}
+setInterval(autoPlay, 2500);
+</script>
+
+</body>
+</html>                
