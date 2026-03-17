@@ -145,8 +145,25 @@ body{
 
 <script>
 const audio = document.getElementById('bgm');
-setTimeout(()=>audio.play().catch(()=>{}), 600);
+let isPlayed = false;
 
+// 手机/微信里：点一下屏幕就播放音乐
+document.addEventListener('touchstart', function() {
+  if (!isPlayed) {
+    audio.play();
+    isPlayed = true;
+  }
+}, { once: false });
+
+// 电脑里也兼容
+document.addEventListener('click', function() {
+  if (!isPlayed) {
+    audio.play();
+    isPlayed = true;
+  }
+});
+
+// 爱心飘落
 const canvas = document.getElementById('heartCanvas');
 const ctx = canvas.getContext('2d');
 let w = window.innerWidth;
@@ -191,6 +208,7 @@ window.addEventListener('resize',()=>{
   canvas.width=w; canvas.height=h;
 });
 
+// 自动轮播
 const swiperWrapper = document.getElementById('swiperWrapper');
 const slides = document.querySelectorAll('.swiper-slide');
 let index = 0;
